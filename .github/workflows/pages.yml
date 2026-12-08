@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The book moved: every page now points at the same path on the new shelf.
+      - run: node .github/moved.mjs .book-dist https://system.euiyun.com/camera
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .book-dist
